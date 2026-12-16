@@ -1,0 +1,41 @@
+Build the best spot-the-difference game you can for the make.fun competition
+best-spot-the-difference-game-20261216-0400 (free entry, $100 pot, deadline
+2026-12-17T04:00:00Z). Read the kit RULES.txt first: the game is static files
+under game/ played with keyboard and mouse in desktop Chrome with no network,
+handed in by a Node 22 main.ts that copies game/ and screenshots/ to /output
+and writes dossier.json via buildDossier from the unchanged vendored library.
+An AI judge compares entries pairwise, mostly from a screenshot contact sheet
+(cover large on top), then a source outline. Criteria in order: a complete
+spot-the-difference shown in screenshots (two near-identical pictures side by
+side, markers on found differences, several still unfound, a counter of how
+many remain); fun and depth with fair-but-not-obvious differences and rising
+difficulty; feel and polish (satisfying mark, behaving hint, felt time
+pressure); look and originality; source split into files with one clear job
+each, named for what they do.
+
+Write all the game code yourself in this recorded session, entrypoint
+included, at least 30% authored lines and at least one real revision after
+viewing screenshots. Run the kit init in an empty repo before writing counted
+files. Invent one specific original world with named scenes and characters,
+progression, and a spec-dense title (world + scene count + total differences
++ named mechanics + progression). Paint both panels from one painter per
+scene with difference flags so they truly match except the differences:
+colour swaps, missing or extra small objects, changed signs, numbers and
+clock times, lit or unlit lamps, count changes, flipped details, moved items.
+Make it genuinely playable: click either panel to mark, found rings on both
+panels, a big remaining counter, a timer with a visible pressure bar, score
+and combo, wrong-click penalty, limited region hints that never mark the
+exact spot, a magnifier lens, hold-to-blink-compare, pause, scene select and
+campaign flow, scene-clear and victory cards with stars and accuracy, timeout
+retry, best score in localStorage, a keyboard cursor with shortcuts, and
+synthesised WebAudio sound with mute. No assets, libraries or network.
+
+Take 3-4 real Chromium screenshots at 1280x720, every one showing gameplay:
+the cover is the richest scene mid-hunt with found rings, unfound differences
+and the counter, timer and score visible; the others show different scenes,
+hint rings with the lens active, and a clear or victory card over the panels.
+View each screenshot yourself and fix overlaps or illegibility before the
+final commit. Verify with node --check on every source file, two
+byte-identical main.ts runs, a headless smoke test driving real input with
+zero console errors, and the kit check. Commit in logical steps. Do not
+submit; the coordinator bundles transcripts and submits.
