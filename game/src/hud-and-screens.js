@@ -110,7 +110,7 @@
     // Score, combo and clock, right.
     K.text(c, 'SCORE ' + run.score.toLocaleString('en-US'), W - 24, 28, 23, '#ffffff',
       'right', '900', 'Verdana, sans-serif');
-    if (run.combo >= 2) {
+    if (run.combo >= 2 && !run.finished) {
       const comboPulse = 1 + Math.sin(now * 10) * 0.06;
       c.save(); c.translate(W - 24, 56); c.scale(comboPulse, comboPulse);
       K.text(c, 'COMBO ×' + run.combo + '  🔥', 0, 0, 19, '#ffb35e', 'right', '900',
@@ -129,8 +129,9 @@
     K.fillRr(c, 17, 98, W - 34, 8, 4, '#262c52');
     const barCol = frac > 0.45 ? '#5ee08a' : frac > 0.2 ? '#f2c14e' : '#e4572e';
     K.fillRr(c, 17, 98, (W - 34) * frac, 8, 4, danger && Math.sin(now * 8) > 0 ? '#ff8a5e' : barCol);
-    K.text(c, '⏱ ' + formatClock(run.timeLeft), W / 2, 102, 13, '#ffffff', 'center', '800',
-      'Verdana, sans-serif');
+    K.fillRr(c, W / 2 - 44, 92, 88, 20, 10, '#141a3d');
+    K.text(c, '⏱ ' + formatClock(run.timeLeft), W / 2, 103, 14, danger ? '#ff9a8a' : '#ffffff',
+      'center', '800', 'Verdana, sans-serif');
   }
 
   function drawPanels(c, G, now) {
@@ -156,7 +157,7 @@
       for (const id of run.foundOrder) {
         const d = run.scene.diffs.find((dd) => dd.id === id);
         const p = panelToScreen(i, d.x, d.y);
-        const r = Math.max(21, d.r * PANEL.scale * 0.92);
+        const r = Math.min(36, Math.max(20, d.r * PANEL.scale * 0.8));
         K.ring(c, p.x, p.y, r, 'rgba(38,34,74,0.85)', 7);
         K.ring(c, p.x, p.y, r, '#f2c14e', 4);
         K.star(c, p.x, p.y - r, 9, '#f2c14e');
@@ -205,8 +206,9 @@
       c.restore();
       K.strokeRr(c, x, PANEL.y, PANEL.w, PANEL.h, 14,
         G.blink && i === 1 ? '#7ad0ff' : '#8fa0e8', G.blink && i === 1 ? 4 : 2.6);
-      K.text(c, i === 0 ? 'LEFT PICTURE' : G.blink ? 'BLINKING…' : 'RIGHT PICTURE',
-        x + 16, PANEL.y + PANEL.h - 16, 13, 'rgba(255,255,255,0.92)', 'left', '800',
+      const label = i === 0 ? 'LEFT PICTURE' : G.blink ? 'BLINKING…' : 'RIGHT PICTURE';
+      K.fillRr(c, x + 10, PANEL.y + PANEL.h - 30, label.length * 9.4 + 18, 22, 11, 'rgba(20,26,61,0.78)');
+      K.text(c, label, x + 19, PANEL.y + PANEL.h - 18, 13, 'rgba(255,255,255,0.95)', 'left', '800',
         'Verdana, sans-serif');
     }
     // Magnifier lens over the hovered panel.
@@ -225,7 +227,7 @@
         const d = run.scene.diffs.find((dd) => dd.id === id);
         const lx = centre.x + (d.x - mp.x) * PANEL.scale * zoom;
         const ly = centre.y + (d.y - mp.y) * PANEL.scale * zoom;
-        K.ring(c, lx, ly, Math.max(21, d.r * PANEL.scale * 0.92) * zoom, '#f2c14e', 4);
+        K.ring(c, lx, ly, Math.min(36, Math.max(20, d.r * PANEL.scale * 0.8)) * zoom, '#f2c14e', 4);
       }
       c.restore();
       K.ring(c, centre.x, centre.y, lensR, '#26305e', 9);

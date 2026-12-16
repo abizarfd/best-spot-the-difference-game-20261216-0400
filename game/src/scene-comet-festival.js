@@ -27,11 +27,11 @@
     const rays = v ? 7 : 8;
     for (let i = 0; i < rays; i++) {
       const a = Math.PI + (i / 7) * Math.PI;
-      K.line(c, 470 + Math.cos(a) * 34, 196 + Math.sin(a) * 34,
-              470 + Math.cos(a) * 48, 196 + Math.sin(a) * 48, 'rgba(255,214,120,0.9)', 4);
+      K.line(c, 498 + Math.cos(a) * 32, 158 + Math.sin(a) * 32,
+              498 + Math.cos(a) * 46, 158 + Math.sin(a) * 46, 'rgba(255,214,120,0.9)', 4);
     } // diff: sun-ray
-    K.circ(c, 470, 196, 30, '#ffd678');
-    K.circ(c, 470, 196, 24, '#ffe9b0');
+    K.circ(c, 498, 158, 28, '#ffd678');
+    K.circ(c, 498, 158, 22, '#ffe9b0');
     K.ridge(c, 280, [[0, 252], [80, 196], [160, 244], [250, 190], [340, 240], [440, 200], [560, 246]],
       '#3a3568', '#f6e3d8');
     // Firework bursts fading into dawn; one changes colour.
@@ -167,7 +167,7 @@
     host: 'The whole village', time: 210, paint: paintCometFestival,
     intro: 'Dawn, cocoa, and the comet fading overhead. Everyone is here — and so are the last differences.',
     diffs: [
-      { id: 'sun-ray', x: 470, y: 158, r: 34, label: 'the sun lost a ray' },
+      { id: 'sun-ray', x: 498, y: 130, r: 34, label: 'the sun lost a ray' },
       { id: 'firework-colour', x: 88, y: 72, r: 38, label: 'a firework changed colour' },
       { id: 'banner-star', x: 280, y: 113, r: 24, label: 'a banner star vanished' },
       { id: 'dark-bulb', x: 162, y: 188, r: 28, label: 'a festival bulb went dark' },

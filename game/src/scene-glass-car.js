@@ -30,6 +30,8 @@
       K.fillRr(c, x - 16, seatY - 62, 32, 4, 2, o.hat);
     }
     K.fillRr(c, x - 12, seatY - 45, 24, 7, 3.5, o.scarf);
+    K.fillRr(c, x - 21, seatY + 16, 42, 26, 8, o.blanket || '#2e6b6b');
+    K.fillRr(c, x - 21, seatY + 16, 42, 7, 3.5, 'rgba(253,246,224,0.55)');
   }
 
   function paintGlassCar(c, v) {
@@ -149,11 +151,11 @@
     seatedPassenger(c, 492, 330, { coat: '#4a5d3a', hatStyle: 'flat', hat: '#6b4e33',
       scarf: '#b23a48', skin: '#c98a5e' });
     // The reader's open book; its cover colour changes.
-    K.poly(c, [[344, 318], [368, 310], [368, 334], [344, 340]], pick('#b23a48', '#2e8b8b'));
-    K.poly(c, [[392, 318], [368, 310], [368, 334], [392, 340]], pick('#b23a48', '#2e8b8b'));
-    K.poly(c, [[348, 317], [366, 311], [366, 331], [348, 336]], '#fdf6e0');
-    K.poly(c, [[388, 317], [370, 311], [370, 331], [388, 336]], '#fdf6e0');
-    K.star(c, 357, 322, 3, '#26305e'); K.star(c, 379, 322, 3, '#26305e');
+    K.poly(c, [[344, 330], [368, 322], [368, 346], [344, 352]], pick('#b23a48', '#2e8b8b'));
+    K.poly(c, [[392, 330], [368, 322], [368, 346], [392, 352]], pick('#b23a48', '#2e8b8b'));
+    K.poly(c, [[348, 329], [366, 323], [366, 343], [348, 348]], '#fdf6e0');
+    K.poly(c, [[388, 329], [370, 323], [370, 343], [388, 348]], '#fdf6e0');
+    K.star(c, 357, 334, 3, '#26305e'); K.star(c, 379, 334, 3, '#26305e');
     // diff: book-cover
     // Thermos and mugs on the fold-down table between the twins.
     K.fillRr(c, 128, 348, 44, 6, 3, '#8a653f');
@@ -186,7 +188,7 @@
       { id: 'poster-word', x: 496, y: 198, r: 32, label: 'the comet poster changed its day' },
       { id: 'hat-box', x: 196, y: 234, r: 30, label: 'a hat box replaced the crate' },
       { id: 'cushion-colour', x: 443, y: 353, r: 32, label: 'a seat cushion changed colour' },
-      { id: 'book-cover', x: 368, y: 324, r: 30, label: "the reader's book changed colour" },
+      { id: 'book-cover', x: 368, y: 336, r: 30, label: "the reader's book changed colour" },
       { id: 'thermos', x: 147, y: 332, r: 24, label: 'the thermos changed colour' },
       { id: 'cat-tail', x: 248, y: 372, r: 30, label: "Orbit's tail curled the other way" },
       { id: 'rug-stripes', x: 280, y: 409, r: 36, label: 'the rug gained stripes' },

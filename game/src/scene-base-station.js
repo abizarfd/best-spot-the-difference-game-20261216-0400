@@ -1,6 +1,6 @@
 // scene-base-station.js — Station 1: Vesper Base at 23:55, the last car up.
 // Conductor Mirela Voss waves the twins Pip and Nova aboard while Orbit the
-// station cat supervises the luggage. 11 differences, the gentlest set.
+// station cat supervises the luggage. 13 differences, the gentlest set.
 'use strict';
 (function () {
   const K = VF.kit;

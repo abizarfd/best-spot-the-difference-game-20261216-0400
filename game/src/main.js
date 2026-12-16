@@ -204,16 +204,17 @@
     };
     if (name === 'cover') {
       startScene(4, 4850);
-      find(['firework-colour', 'banner-star', 'map-price', 'carousel-horse', 'balloon', 'cat-crown']);
+      find(['firework-colour', 'banner-star', 'map-price', 'dark-bulb', 'balloon', 'cat-crown']);
       G.run.timeLeft = 97; G.run.combo = 3; G.run.comboTimer = 4.2;
       setMessage('✓ Found: Orbit\'s crown became a bow  (+180, combo ×3) — 7 to go.', 'good');
     } else if (name === 'hint') {
       startScene(1, 1320);
       find(['shooting-star', 'poster-word', 'thermos', 'rug-stripes']);
+      G.run.hintSeed = (3 * 2654435761) >>> 0; // ring lands on the star chart
       VF.engine.useHint(G.run);
       G.run.timeLeft = 121; G.run.combo = 2; G.run.comboTimer = 3.4;
       G.lensOn = true;
-      G.mousePanel = { panel: 1, x: 368, y: 250 };
+      G.mousePanel = { panel: 1, x: 364, y: 306 };
       G.mouse = { x: 900, y: 380 };
       setMessage('💡 Star-chart hint: one difference hides inside the blue ring (2 hints left).', 'info');
     } else if (name === 'summit') {
@@ -224,8 +225,8 @@
       setMessage('✓ Found: the snow star turned blue  (+140, combo ×2) — 8 to go.', 'good');
     } else if (name === 'clear') {
       startScene(4, 4850);
-      find(G.run.scene.diffs.map((d) => d.id));
       G.run.timeLeft = 63;
+      find(G.run.scene.diffs.map((d) => d.id));
       G.campaign.stars = [3, 3, 2, 3, 3];
       G.campaign.unlocked = 4;
       G.campaign.best = Math.max(G.campaign.best, G.run.score);
