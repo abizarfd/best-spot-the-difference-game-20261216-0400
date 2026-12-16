@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Starlight Funicular of Mount Vesper: 5 Stations, 65 Differences, Blink-Compare, Star-Chart Hints &amp; Conductor's Combo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2326305e'/%3E%3Cpath d='M16 4l3.2 8.6L28 14l-8.8 1.6L16 24l-3.2-8.4L4 14l8.8-1.4z' fill='%23f2c14e'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #10142f;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+  }
+  #stage {
+    height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(70,83,154,0.55), rgba(16,20,47,0) 70%),
+      radial-gradient(800px 420px at 85% 112%, rgba(228,87,46,0.16), rgba(16,20,47,0) 70%),
+      #10142f;
+  }
+  canvas#game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="The Starlight Funicular of Mount Vesper — a spot the difference game. Two near-identical pictures side by side; click either picture to mark a difference."></canvas>
+</div>
+<script src="src/painter-kit.js"></script>
+<script src="src/scene-base-station.js"></script>
+<script src="src/scene-glass-car.js"></script>
+<script src="src/scene-pinewood-crossing.js"></script>
+<script src="src/scene-summit-dome.js"></script>
+<script src="src/scene-comet-festival.js"></script>
+<script src="src/difference-engine.js"></script>
+<script src="src/audio-synth.js"></script>
+<script src="src/hud-and-screens.js"></script>
+<script src="src/input-cursor.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
